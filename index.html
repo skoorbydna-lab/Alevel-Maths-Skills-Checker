@@ -2250,5 +2250,9 @@ const mxo=new Set();
 $("hc").onclick=()=>{const h=document.body.classList.toggle("hid");$("hc").textContent=h?"Show controls":"Hide controls"};
 $("mx").onclick=()=>{const m=$("mix");m.hidden=!m.hidden;if(!m.hidden)mixUI()};
 $("mix").onclick=e=>{const t=e.target,s=t.dataset.s;if(s=="d")$("mix").hidden=true;else if(s){if(s=="x")M.clear();else CH[tab].forEach(c=>{if(c.s==s)c.sb.forEach((_,i)=>{const k=KK(tab,c,i);if(G[k])M.add(k)})});mixUI();Q=[[],[]];draw()}else if(t.dataset.c!==undefined){const c=CH[tab][+t.dataset.c];c.sb.forEach((_,i)=>{const k=KK(tab,c,i);if(G[k])t.checked?M.add(k):M.delete(k)});mxo.clear();$("mix").querySelectorAll("details[open]").forEach(d=>mxo.add(d.dataset.o));mixUI();Q=[[],[]];draw()}else if(t.dataset.k){t.checked?M.add(t.dataset.k):M.delete(t.dataset.k);mxl();Q=[[],[]];draw()}};
-build();draw();
+// Links such as #c=Y13%20Maths&ch=Projectiles (from the Exam Question Selector) open that course and chapter with questions ready
+function fromLink(){const h=new URLSearchParams(location.hash.slice(1)),c=h.get('c'),n=h.get('ch');if(!c||!CH[c])return false;
+ tab=c;ci=0;if(n){const i=CH[c].findIndex(x=>x.nm===n||x.nm.startsWith(n+' ('));if(i>=0)ci=i}M.clear();Q=[[],[]];build();$("sb").value=-1;gen();return true}
+window.addEventListener('hashchange',fromLink);
+if(!fromLink()){build();draw();}
 </script></body></html>
